@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Comissão sobre Vendas</title>
+  <style>
+    :root{
+      --bg1:#f7f8fb;
+      --bg2:#eef1f6;
+      --card:#ffffff;
+      --line: rgba(0,0,0,.10);
+      --shadow: 0 18px 28px rgba(0,0,0,.18);
+      --softShadow: 0 10px 18px rgba(0,0,0,.10);
+      --radiusBig: 26px;
+      --radiusMid: 18px;
+      --radiusSm: 12px;
+      --headGrad: linear-gradient(#d7dee7, #c8d0da);
+      --cellGrad: linear-gradient(#f7f8fa, #eef1f4);
+      --text:#111;
+      --muted:#5a6674;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 500px at 50% 10%, #ffffff 0%, rgba(255,255,255,0) 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:28px 18px 34px;
+    }
+
+    .frame{
+      width:min(1100px, 100%);
+    }
+
+    h1{
+      margin:0 0 18px;
+      text-align:center;
+      font-weight:500;
+      letter-spacing:.5px;
+      font-size:clamp(28px, 4vw, 46px);
+    }
+
+    .rows{
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+
+    .rowCard{
+      background: rgba(255,255,255,.65);
+      border:1px solid rgba(255,255,255,.55);
+      border-radius: var(--radiusBig);
+      box-shadow: var(--shadow);
+      padding:18px 18px 16px;
+      backdrop-filter: blur(6px);
+    }
+
+    .rowGrid{
+      display:grid;
+      grid-template-columns: 1.05fr 2.35fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    /* Left logo block */
+    .logoBlock{
+      background: linear-gradient(#ffffff, #f3f5f8);
+      border:1px solid rgba(0,0,0,.10);
+      border-radius: 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+      position:relative;
+      padding:14px 14px 48px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      overflow:hidden;
+      min-height:122px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding-left:6px;
+      width:100%;
+    }
+
+    /* Troque por <img src="..."> se tiver os arquivos */
+    .logoMark{
+      width:52px; height:52px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color:#fff;
+      box-shadow: 0 10px 18px rgba(0,0,0,.14);
+      flex:0 0 auto;
+    }
+    .logoText{
+      line-height:1.05;
+      width:100%;
+    }
+    .logoText .brand{
+      font-size:34px;
+      font-weight:700;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:flex-end;
+      gap:6px;
+    }
+    .logoText .sub{
+      margin-top:6px;
+      font-size:14px;
+      letter-spacing:1.8px;
+      color:rgba(0,0,0,.35);
+      text-transform:uppercase;
+    }
+
+    .rcTag{
+      position:absolute;
+      left:50%;
+      bottom:-12px;
+      transform:translateX(-10%);
+      width:92px;
+      height:44px;
+      border-radius: 12px;
+      background: linear-gradient(#ffffff, #f2f4f7);
+      border:1px solid rgba(0,0,0,.14);
+      box-shadow: var(--softShadow);
+      display:grid;
+      place-items:center;
+      font-size:18px;
+      color:#2b2f35;
+    }
+
+    /* Right side: two tables */
+    .tables{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .tableCard{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,.14);
+      background: linear-gradient(#f8f9fb, #eef1f5);
+      box-shadow: 0 14px 22px rgba(0,0,0,.12);
+      min-height:122px;
+    }
+
+    .tableHead{
+      padding:10px 14px 8px;
+      background: var(--headGrad);
+      border-bottom:1px solid rgba(0,0,0,.12);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-weight:700;
+      letter-spacing:.5px;
+      color:#2f3944;
+      font-size:14px;
+      text-transform:uppercase;
+    }
+
+    .icon{
+      width:22px; height:22px;
+      border-radius:999px;
+      display:grid;
+      place-items:center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.55);
+    }
+    .icon svg{ width:13px; height:13px; }
+
+    .tableSubHead{
+      padding:8px 12px;
+      text-align:center;
+      font-size:22px;
+      font-weight:500;
+      border-bottom:1px solid rgba(0,0,0,.12);
+      background: linear-gradient(#f2f4f7, #e8ecf1);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cell{
+      padding:10px 10px;
+      text-align:center;
+      border-right:1px solid rgba(0,0,0,.10);
+      background: var(--cellGrad);
+    }
+    .cell:last-child{ border-right:none; }
+
+    .label{
+      font-size:12px;
+      color:#3d4652;
+      letter-spacing:.15px;
+      margin-bottom:8px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .val{
+      font-size:18px;
+      font-weight:500;
+      color:#20252b;
+    }
+
+    /* Brand colors (aprox) */
+    .mix .logoMark{ background: linear-gradient(135deg, #f39a1f, #d46c0e); }
+    .mix .brand .mixWord{ color:#2a7a3a; }
+    .mix .brand .agWord{ color:#e98b17; }
+    .mix .sub{ color:#8da37f; }
+
+    .crop .logoMark{ background: linear-gradient(135deg, #6d4a2e, #3f291c); }
+    .crop .brand .cropWord{ color:#9fbe2b; }
+    .crop .brand .agWord{ color:#6d4a2e; }
+    .crop .sub{ color:#aab59a; }
+
+    .icon.blue{ background: radial-gradient(circle at 30% 30%, #7fc1ff, #2b74c7); }
+    .icon.green{ background: radial-gradient(circle at 30% 30%, #98f0b1, #2e8b57); }
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .rowGrid{ grid-template-columns: 1fr; }
+      .tables{ grid-template-columns: 1fr; }
+      .rcTag{ transform:translateX(-50%); left:50%; }
+    }
+
+    /* Ajustes finos p/ telas bem estreitas (evita cortar "Lista LIMITE") */
+    @media (max-width: 420px){
+      body{ padding:22px 12px 28px; }
+      .rowCard{ padding:14px 14px 12px; }
+      .tableSubHead{ font-size:20px; }
+      .cell{ padding:10px 6px; }
+      .label{ font-size:11px; letter-spacing:0; white-space:normal; line-height:1.05; }
+      .val{ font-size:17px; }
+    }
+      .tables{ grid-template-columns: 1fr; }
+      .rcTag{ transform:translateX(-50%); left:50%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <h1>COMISSÃO SOBRE VENDAS</h1>
+
+    <section class="rows">
+
+      <!-- ROW 1: AG MIX -->
+      <article class="rowCard mix">
+        <div class="rowGrid">
+          <div class="logoBlock">
+            <div class="logo">
+              <div class="logoMark">AG</div>
+              <div class="logoText">
+                <div class="brand">
+                  <span class="agWord">AG</span><span class="mixWord">MIX</span><span style="font-size:18px;color:#7b8794;">®</span>
+                </div>
+                <div class="sub">MIX DE SEMENTES</div>
+              </div>
+            </div>
+            <div class="rcTag">RC1</div>
+          </div>
+
+          <div class="tables">
+            <!-- Distribuição -->
+            <div class="tableCard">
+              <div class="tableHead">
+                <span class="icon blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" fill="white" opacity=".95"/>
+                    <path d="M4 20c1.6-4 14.4-4 16 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                DISTRIBUIÇÃO
+              </div>
+              <div class="tableSubHead">Valor R$ = ou &gt;</div>
+              <div class="grid">
+                <div class="cell"><div class="label">Lista OVER</div><div class="val">8,0%</div></div>
+                <div class="cell"><div class="label">Lista BASE</div><div class="val">5,0%</div></div>
+                <div class="cell"><div class="label">Lista REDUZIDA</div><div class="val">3,0%</div></div>
+                <div class="cell"><div class="label">Lista LIMITE</div><div class="val">1,5%</div></div>
+              </div>
+            </div>
+
+            <!-- Venda direta consumidor -->
+            <div class="tableCard">
+              <div class="tableHead">
+                <span class="icon green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" fill="white" opacity=".95"/>
+                    <path d="M4 20c1.6-4 14.4-4 16 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                VENDA DIRETA CONSUMIDOR
+              </div>
+              <div class="tableSubHead">Valor R$ = ou &gt;</div>
+              <div class="grid">
+                <div class="cell"><div class="label">Lista OVER</div><div class="val">11,0%</div></div>
+                <div class="cell"><div class="label">Lista BASE</div><div class="val">8,0%</div></div>
+                <div class="cell"><div class="label">Lista REDUZIDA</div><div class="val">5,5%</div></div>
+                <div class="cell"><div class="label">Lista LIMITE</div><div class="val">2,75%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ROW 2: AG CROP -->
+      <article class="rowCard crop">
+        <div class="rowGrid">
+          <div class="logoBlock">
+            <div class="logo">
+              <div class="logoMark">AG</div>
+              <div class="logoText">
+                <div class="brand">
+                  <span class="agWord">AG</span><span class="cropWord">CROP</span><span style="font-size:18px;color:#7b8794;">®</span>
+                </div>
+                <div class="sub">SEMENTES SOLTEIRAS</div>
+              </div>
+            </div>
+            <div class="rcTag">RC1</div>
+          </div>
+
+          <div class="tables">
+            <!-- Distribuição -->
+            <div class="tableCard">
+              <div class="tableHead">
+                <span class="icon blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" fill="white" opacity=".95"/>
+                    <path d="M4 20c1.6-4 14.4-4 16 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                DISTRIBUIÇÃO
+              </div>
+              <div class="tableSubHead">Valor R$ = ou &gt;</div>
+              <div class="grid">
+                <div class="cell"><div class="label">Lista OVER</div><div class="val">4,0%</div></div>
+                <div class="cell"><div class="label">Lista BASE</div><div class="val">2,5%</div></div>
+                <div class="cell"><div class="label">Lista REDUZIDA</div><div class="val">1,5%</div></div>
+                <div class="cell"><div class="label">Lista LIMITE</div><div class="val">0,7%</div></div>
+              </div>
+            </div>
+
+            <!-- Venda direta consumidor -->
+            <div class="tableCard">
+              <div class="tableHead">
+                <span class="icon green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z" fill="white" opacity=".95"/>
+                    <path d="M4 20c1.6-4 14.4-4 16 0" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                VENDA DIRETA CONSUMIDOR
+              </div>
+              <div class="tableSubHead">Valor R$ = ou &gt;</div>
+              <div class="grid">
+                <div class="cell"><div class="label">Lista OVER</div><div class="val">6,0%</div></div>
+                <div class="cell"><div class="label">Lista BASE</div><div class="val">4,0%</div></div>
+                <div class="cell"><div class="label">Lista REDUZIDA</div><div class="val">3,0%</div></div>
+                <div class="cell"><div class="label">Lista LIMITE</div><div class="val">1,7%</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>
